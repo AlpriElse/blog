@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "highs": "1.16.1"
+  },
+  "name": "farm-planner",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test solver.test.js",
+    "build": "node build.js"
+  }
+}
