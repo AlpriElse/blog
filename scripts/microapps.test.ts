@@ -12,6 +12,20 @@ test("the main navigation leads to a gallery with unique URLs", () => {
   assert.equal(new Set(microapps.map(app => app.slug)).size, microapps.length);
 });
 
+test("the gallery lists microapps newest first", () => {
+  const dates = Array.from(
+    html("/microapps/").matchAll(/<time\b[^>]*datetime="([^"]+)"/g),
+    match => match[1]
+  );
+  assert.deepEqual(
+    dates,
+    microapps
+      .map(app => app.date)
+      .sort()
+      .reverse()
+  );
+});
+
 for (const { slug, sandbox, date, image } of microapps) {
   test(`${slug} has a dated listing, a thumbnail and a working sandbox path`, () => {
     const gallery = html("/microapps/");

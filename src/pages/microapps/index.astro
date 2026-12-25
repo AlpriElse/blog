@@ -5,6 +5,7 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import { microapps } from "../../data/microapps";
 
+const newestFirst = [...microapps].sort((a, b) => b.date.localeCompare(a.date));
 const formatDate = new Intl.DateTimeFormat([...LOCALE.langTag], {
   dateStyle: "medium",
   timeZone: "UTC",
@@ -22,7 +23,7 @@ const formatDate = new Intl.DateTimeFormat([...LOCALE.langTag], {
       <p class="mt-2 italic">Small tools and experiments I built for fun.</p>
       <ul class="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
         {
-          microapps.map(({ slug, title, description, date, image }) => (
+          newestFirst.map(({ slug, title, description, date, image }) => (
             <li>
               <a class="block rounded-xl" href={`/microapps/${slug}/`}>
                 <img
