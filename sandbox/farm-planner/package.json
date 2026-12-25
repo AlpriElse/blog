@@ -1,5 +1,7 @@
 {
   "dependencies": {
+    "@fontsource-variable/nunito": "5.3.1",
+    "@fontsource/jersey-10": "5.3.1",
     "highs": "1.16.1"
   },
   "name": "farm-planner",
