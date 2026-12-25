@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="sprout">
+      <ellipse rx="10" ry="4" fill="#944a2c" opacity=".4"/>
+      <path d="M0 0v-9" stroke="#36462a" stroke-width="3"/>
+      <path d="M0-5Q-11-4-12-15Q-1-16 0-5M0-8Q0-20 13-20Q11-8 0-8" fill="#71b938" stroke="#33512c" stroke-width="2"/>
+      <path d="m4-13 5-4m-17 5 3 2" stroke="#ceee64" stroke-width="2"/>
+    </g>
+    <g id="water">
+      <ellipse rx="12" ry="5" fill="#944a2c" opacity=".4"/>
+      <path d="M-10-1v-4l6-3v-10h8v10l6 3v4Z" fill="#8cbdbd" stroke="#164e60" stroke-width="2.5"/>
+      <path d="M-13-18h26v5h-26z" fill="#cfedf1" stroke="#164e60" stroke-width="2.5"/>
+      <path d="M0-20q-9-2 0-14 9 12 0 14" fill="#54c5fd" stroke="#166197" stroke-width="2"/>
+    </g>
+    <g id="row">
+      <use href="#sprout"/><use href="#sprout" x="21" y="11"/><use href="#sprout" x="42" y="22"/>
+      <use href="#sprout" x="63" y="33"/><use href="#sprout" x="84" y="44"/><use href="#sprout" x="105" y="55"/>
+    </g>
+    <g id="irrigated">
+      <use href="#sprout"/><use href="#water" x="21" y="11"/><use href="#sprout" x="42" y="22"/>
+      <use href="#sprout" x="63" y="33"/><use href="#water" x="84" y="44"/><use href="#sprout" x="105" y="55"/>
+    </g>
+    <path id="grass" d="m-6-1-3-5m9 3v-9m6 11 4-6" stroke="#84b452" stroke-width="3"/>
+  </defs>
+  <path fill="#d9edb9" d="M0 0h400v300H0z"/>
+  <use href="#grass" x="64" y="89"/><use href="#grass" x="49" y="202"/>
+  <use href="#grass" x="304" y="58"/><use href="#grass" x="344" y="214"/>
+  <path d="m44 167 156 85 156-85-156-60Z" fill="#90b965"/>
+  <g stroke="#654326" stroke-width="2.5">
+    <path d="m47 144 153 78 153-78v17l-153 80-153-80Z" fill="#bc6941"/>
+    <path d="M200 222v19l153-80v-17Z" fill="#9b512f"/>
+    <path d="m47 144 153-80 153 80-153 80Z" fill="#97cc40"/>
+    <path d="m74 144 126-66 126 66-126 66Z" fill="#f2a453"/>
+  </g>
+  <g transform="matrix(21 11 -21 11 200 78)" stroke="#c57b38" stroke-width=".07">
+    <path d="M0 1H6M0 2H6M0 4H6M0 5H6M1 0V6M2 0V6M4 0V6M5 0V6"/>
+    <path d="M0 3H6M3 0V6" stroke="#88532f" stroke-width=".12"/>
+  </g>
+  <use href="#row" x="200" y="89"/><use href="#irrigated" x="179" y="100"/>
+  <use href="#row" x="158" y="111"/><use href="#row" x="137" y="122"/>
+  <g transform="translate(200 155)" stroke="#613820" stroke-width="2.5">
+    <path d="M-3 0v-47h6V0Z" fill="#9d5a2b"/>
+    <path d="M-34-43h68v6h-68Z" fill="#ffdf7a"/>
+    <path d="m-28-45 20-3H8l20 3-2 11-13-2 3 17-9-3-7 4-9-4-7 3 3-17-13 2Z" fill="#ec6331"/>
+    <path d="M-7-45v12H7v-12m-14 12-2 11m16-11 2 11" stroke="#254660" stroke-width="5"/>
+    <circle cy="-57" r="13" fill="#ffe3a1"/>
+    <path d="M-5-57v1m10-1v1m-8 5q3 2 6 0"/>
+    <path d="m-20-61 7-6 3-11h20l3 11 7 6Z" fill="#ffc640"/>
+    <path d="M-12-68h24" stroke="#bf451f" stroke-width="4"/>
+  </g>
+  <use href="#irrigated" x="116" y="133"/><use href="#row" x="95" y="144"/>
+</svg>

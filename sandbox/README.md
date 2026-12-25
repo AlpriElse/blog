@@ -63,6 +63,12 @@ sandbox/
 
 Your project will be available at `/sandbox/your-project-name/` when the main site is deployed.
 
+### Listing a project on /microapps/
+
+Add an entry to [the microapps list](../src/data/microapps.ts) and a 4:3 illustration under `public/images/microapps/`. Use a stable slug, a date in `YYYY-MM-DD` format and the existing sandbox URL with a trailing slash. Astro generates the gallery and a page at `/microapps/<slug>/` from that entry. Each app loads only when opened.
+
+Run `git lfs pull` to fetch the running map data and Subtext runtime. From the repository root, run `npm run build:sandbox` before `npm run dev`. After a production build (`npm run build`), verify the gallery with `npx tsx --test scripts/microapps.test.ts`. Run the planner tests with `npm test --prefix sandbox/farm-planner`.
+
 ## Build Configuration
 
 The build script (`scripts/build-sandbox.ts`) automatically:

@@ -1,0 +1,55 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { SITE } from "@config";
+import Layout from "@layouts/Layout.astro";
+import { microapps } from "../../data/microapps";
+
+export function getStaticPaths() {
+  return microapps.map(app => ({ params: { slug: app.slug }, props: app }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { title, description, sandbox } = Astro.props;
+---
+
+<Layout title={`${title} | ${SITE.title}`} description={description}>
+  <main class="flex h-dvh flex-col">
+    <nav
+      aria-label="Microapp"
+      class="flex min-h-12 items-center justify-between gap-2 px-4 text-sm"
+    >
+      <a href="/microapps/"><span aria-hidden="true">←</span> Microapps</a>
+      <h1 class="truncate text-base sm:text-xl">{title}</h1>
+      <a
+        href={sandbox}
+        target="_blank"
+        rel="noopener"
+        aria-label={`Open ${title} in a new tab`}
+      >
+        <span class="hidden sm:inline">Open in new tab</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="icon-tabler">
+          <path
+            d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </nav>
+    <iframe
+      class="min-h-0 w-full flex-1 border-0"
+      src={sandbox}
+      title={title}
+      allowfullscreen></iframe>
+  </main>
+</Layout>
+
+<style>
+  a {
+    @apply flex flex-none items-center gap-2 py-3;
+  }
+  a:hover,
+  a:focus-visible {
+    @apply underline underline-offset-4;
+    outline-color: currentColor;
+  }
+</style>
