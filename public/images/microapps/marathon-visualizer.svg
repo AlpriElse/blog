@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <clipPath id="edge"><path d="M40 143 200 59 360 143 200 227Z"/></clipPath>
+    <pattern id="blocks" width="18" height="26" patternTransform="matrix(1 .49 -1 .49 0 0)" patternUnits="userSpaceOnUse">
+      <path d="M0 26V0H18" stroke="#fffdf2" stroke-width="4"/>
+    </pattern>
+    <g id="pine" stroke="#225558" stroke-width="2">
+      <path d="M0 0v-7"/><path d="M-7-5 0-25 7-5Z" fill="#469989"/>
+    </g>
+    <path id="run" d="m112 138 38 20 32-17 15 7-12 8 35 18 13-7-21-11 26-14 24 12 23-12-49-25-30 16-16-8 19-10-21-10-25 12 12 7-16 9-15-8-21 11"/>
+  </defs>
+  <path fill="#c9e6f2" d="M0 0h400v300H0z"/>
+  <path d="M24 166 200 259 374 165 200 100Z" fill="#9acdda"/>
+  <g stroke="#315467" stroke-width="2.5">
+    <path d="m40 143 160 84 160-84v16l-160 84-160-84Z" fill="#78b2c4"/>
+    <path d="M200 227v16l160-84v-16Z" fill="#4e8eaa"/>
+  </g>
+  <g clip-path="url(#edge)">
+    <path fill="#59bfe1" d="M39 56h323v180H39z"/>
+    <path fill="#ebdfbb" d="m89 105 20 19 3 19 42 23 4 17 21 6 14 41 39-10 3-19 44-24 6-16 27-8-21-24-12-2-15-15-9-2-7-17 8-9-87-48Z"/>
+    <path fill="#91bf82" d="m34 128 32-13 30 32 14 7-4 36-69-25ZM313 97l-27 20 10 6 19 1 14 19-18 19 24 18 39-15Z"/>
+    <path fill="#99c37c" d="m108 105 49 19 27-33 46-5-60-45ZM150 142l38 19-19 10-38-19ZM239 176l25-12 8 9-24 14Z"/>
+    <path d="M40 65h223l34 78-101 86-89-72Z" fill="url(#blocks)"/>
+    <path d="m230 77-20 24-3 7 8 5-10 13 9-2 17-9 9-18 17 2-6-21Z" fill="#59bfe1"/>
+    <path d="m132 71 144 74m-176-8 155-24 43-7m-159 98 133-72m-98 28 55 29" stroke="#fffdf2" stroke-width="3"/>
+  </g>
+  <path d="M40 143 200 59 360 143 200 227Z" stroke="#315467" stroke-width="2.5"/>
+  <use href="#pine" x="142" y="98"/><use href="#pine" x="154" y="104"/>
+  <use href="#pine" x="167" y="97"/><use href="#pine" x="265" y="173"/>
+  <use href="#pine" x="275" y="166"/><use href="#pine" x="81" y="149"/>
+  <use href="#run" stroke="#fff" stroke-width="8"/>
+  <use href="#run" stroke="#f55327" stroke-width="4.5"/>
+  <circle cx="112" cy="138" r="6" fill="#f55327" stroke="#fff" stroke-width="3"/>
+  <g transform="translate(237 121)">
+    <ellipse rx="15" ry="6" fill="#bf582d" opacity=".35"/>
+    <path d="M0 0Q-25-28-25-43a25 25 0 1 1 50 0Q25-28 0 0Z" fill="#ff642c" stroke="#923319" stroke-width="2.5"/>
+    <circle cy="-43" r="10" fill="#fffbed"/>
+  </g>
+</svg>

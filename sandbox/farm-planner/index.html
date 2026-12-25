@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stardew Valley · Farm Planner</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="head">
+        <div>
+          <div class="eyebrow">
+            <canvas
+              data-art="C"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            ></canvas
+            >STARDEW VALLEY
+          </div>
+          <h1>Farm Planner</h1>
+        </div>
+        <button id="help" aria-label="How it works">
+          <i data-icon="help"></i><span>How it works</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <section class="card settings">
+          <div class="row">
+            <div class="title">
+              <i data-icon="settings"></i>
+              <h2>Field settings</h2>
+            </div>
+            <button id="reset" class="subtle">
+              <i data-icon="reset"></i> Reset
+            </button>
+          </div>
+          <div class="dims">
+            <div>
+              <label class="fieldname" for="w">Width</label>
+              <div class="step">
+                <input
+                  id="w"
+                  type="number"
+                  min="1"
+                  max="36"
+                  title="1 to 36 tiles"
+                  value="12"
+                  inputmode="numeric"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="fieldname" for="h">Height</label>
+              <div class="step">
+                <input
+                  id="h"
+                  type="number"
+                  min="1"
+                  max="36"
+                  title="1 to 36 tiles"
+                  value="12"
+                  inputmode="numeric"
+                />
+              </div>
+            </div>
+          </div>
+          <hr />
+          <h3>Equipment limits</h3>
+          <p class="muted">Leave blank for unlimited equipment.</p>
+          <div class="limits">
+            <div class="limit">
+              <label for="sprinklers" class="label"
+                ><canvas
+                  data-art="S"
+                  width="18"
+                  height="18"
+                  aria-hidden="true"
+                ></canvas
+                >Quality sprinklers</label
+              >
+              <div class="step">
+                <input
+                  id="sprinklers"
+                  type="number"
+                  min="0"
+                  max="1296"
+                  inputmode="numeric"
+                  placeholder="∞"
+                />
+              </div>
+            </div>
+            <div class="limit">
+              <label for="scarecrows" class="label"
+                ><canvas
+                  data-art="H"
+                  width="18"
+                  height="18"
+                  aria-hidden="true"
+                ></canvas
+                >Scarecrows</label
+              >
+              <div class="step">
+                <input
+                  id="scarecrows"
+                  type="number"
+                  min="0"
+                  max="1296"
+                  inputmode="numeric"
+                  placeholder="∞"
+                />
+              </div>
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <h3>Reserved tiles <span id="count">· 0</span></h3>
+            <button id="clear" class="subtle" disabled>Clear</button>
+          </div>
+          <p class="muted">Leave room for paths, ponds or buildings.</p>
+          <button id="edit" aria-pressed="false">
+            <i data-icon="edit"></i> Mark tiles on map
+          </button>
+        </section>
+        <section class="card guide">
+          <div class="title">
+            <i data-icon="map"></i>
+            <h2>Placement guide</h2>
+          </div>
+          <div id="instructions"></div>
+          <button class="subtle" id="coords">
+            View all coordinates <i data-icon="right"></i>
+          </button>
+        </section>
+      </aside>
+      <section class="card map" aria-label="Optimized field map">
+        <div class="row toolbar">
+          <div class="title">
+            <h2 id="size">12 × 12 field</h2>
+            <span id="badge" role="status">Solving…</span>
+          </div>
+          <button id="save" class="primary" disabled>
+            <i data-icon="download"></i> Save PNG
+          </button>
+        </div>
+        <div id="notice" hidden></div>
+        <div class="mapbox">
+          <div id="canvasWrap">
+            <canvas
+              id="board"
+              tabindex="0"
+              aria-label="Field layout. Use arrow keys to inspect tiles. Press Space in marking mode to reserve a tile."
+            ></canvas>
+          </div>
+          <div id="tip" aria-live="polite"></div>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <canvas
+              data-art="C"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            ></canvas>
+            <div><strong id="nc">–</strong>Crops</div>
+          </div>
+          <div class="stat">
+            <canvas
+              data-art="S"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            ></canvas>
+            <div>
+              <strong id="ns">–</strong><span id="ns-label">Sprinklers</span>
+            </div>
+          </div>
+          <div class="stat">
+            <canvas
+              data-art="H"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            ></canvas>
+            <div>
+              <strong id="nh">–</strong><span id="hat-label">Scarecrows</span>
+            </div>
+          </div>
+          <div class="stat">
+            <i data-icon="grid"></i>
+            <div><strong id="eff">–</strong>Planted</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="about">
+      <div class="row">
+        <h2>How it works</h2>
+        <button class="close" aria-label="Close">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <p>
+        Choose a field from 1 to 36 tiles on each side. Change a size or limit
+        to recalculate automatically. Use <b>Mark tiles</b> to keep paths and
+        obstacles clear.
+      </p>
+      <h3>Coverage rules</h3>
+      <p>
+        A
+        <a
+          href="https://stardewvalleywiki.com/Quality_Sprinkler"
+          target="_blank"
+          rel="noopener"
+          >Quality Sprinkler</a
+        >
+        waters the eight tiles around it. A regular
+        <a
+          href="https://stardewvalleywiki.com/Scarecrow"
+          target="_blank"
+          rel="noopener"
+          >Scarecrow</a
+        >
+        protects up to 248 surrounding tiles, reaching eight tiles straight out
+        and six diagonally.
+      </p>
+      <p>
+        Every sprout has both water and protection. Empty soil is unplanted.
+        Each piece of equipment takes one tile inside the field. The planted
+        percentage includes all field tiles in the denominator.
+      </p>
+      <h3>Finding the layout</h3>
+      <p>
+        The planner maximizes crops, breaking ties with fewer total pieces of
+        equipment. It checks an upper bound first, then uses a binary constraint
+        model in HiGHS when needed.
+      </p>
+      <p>
+        <b>Optimal</b> means the result is proven. <b>Best found</b> means the
+        search reached its time limit. All solving runs locally in your browser.
+      </p>
+    </dialog>
+    <dialog id="placements">
+      <div class="row">
+        <h2>Tile coordinates</h2>
+        <button class="close" aria-label="Close">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <p>
+        Start at the top left. Count rows down and columns to the right,
+        starting at 1. The numbers after each row are columns.
+      </p>
+      <div id="list"></div>
+    </dialog>
+    <script src="./solver.js"></script>
+    <script src="./art.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

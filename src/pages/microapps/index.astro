@@ -1,0 +1,67 @@
+---
+import { SITE, LOCALE } from "@config";
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import { microapps } from "../../data/microapps";
+
+const newestFirst = [...microapps].sort((a, b) => b.date.localeCompare(a.date));
+const formatDate = new Intl.DateTimeFormat([...LOCALE.langTag], {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
+---
+
+<Layout
+  title={`Microapps | ${SITE.title}`}
+  description="A collection of small browser apps for planning a Stardew Valley farm, exploring my runs in Seattle, and taking apart short videos."
+>
+  <Header activeNav="microapps" />
+  <main id="main-content" class="site-shell pb-12 pt-6 sm:pt-12">
+    <div class="site-shell-inner">
+      <h1 class="text-4xl font-black sm:text-5xl">Microapps</h1>
+      <p class="mt-2 italic">Small tools and experiments I built for fun.</p>
+      <ul class="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
+        {
+          newestFirst.map(({ slug, title, description, date, image }) => (
+            <li>
+              <a class="block rounded-xl" href={`/microapps/${slug}/`}>
+                <img
+                  class="w-full rounded-xl"
+                  src={`/images/microapps/${image}`}
+                  width="400"
+                  height="300"
+                  alt=""
+                />
+                <h2 class="mt-4 text-2xl tracking-normal md:text-xl xl:text-2xl">
+                  {title}
+                </h2>
+                <time
+                  datetime={date}
+                  class="mt-1 block text-sm italic opacity-80"
+                >
+                  {formatDate.format(new Date(date))}
+                </time>
+                <p class="mt-2 leading-relaxed">{description}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  a:focus-visible {
+    outline-color: currentColor;
+    outline-offset: 6px;
+  }
+  a:hover h2,
+  a:focus-visible h2 {
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--color-accent));
+    text-underline-offset: 0.22em;
+  }
+</style>
