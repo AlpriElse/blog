@@ -23,7 +23,9 @@ document
   .forEach(el => (el.outerHTML = icon(el.dataset.icon)));
 document
   .querySelectorAll("[data-art]")
-  .forEach(el => (el.src = art.assets[el.dataset.art].toDataURL()));
+  .forEach(el =>
+    el.getContext("2d").drawImage(art.assets[el.dataset.art], 0, 0)
+  );
 art.paintScene();
 window.addEventListener("resize", art.paintScene);
 

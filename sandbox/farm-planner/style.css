@@ -224,11 +224,15 @@ svg {
   gap: 7px;
   line-height: 1.2;
 }
-img {
+[data-art] {
   display: block;
   image-rendering: pixelated;
 }
-.label img {
+.eyebrow [data-art] {
+  width: 24px;
+  height: 24px;
+}
+.label [data-art] {
   width: 30px;
   height: 30px;
 }
@@ -442,7 +446,7 @@ hr {
   font-weight: 900;
   letter-spacing: -0.5px;
 }
-.stat img {
+.stat [data-art] {
   width: 37px;
   height: 37px;
 }
@@ -542,7 +546,7 @@ a {
     text-align: center;
   }
   .stat > svg,
-  .stat img {
+  .stat [data-art] {
     height: 28px;
     width: 28px;
   }
